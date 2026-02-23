@@ -1,3 +1,4 @@
+
 import socket
 import json
 import threading
@@ -9,10 +10,11 @@ from encryption_manager import AesEncryptor
 from encryption_manager import RsaEncryptor
 from typing import Dict, Union
 
-SERVER_HOST = '127.0.0.1'
-SERVER_PORT = 1304
+SERVER_HOST = "127.0.0.1"
+SERVER_PORT = 33973
+
 IS_ENCRYPTION_ENABLED = True
-LOG_ENABLED = False
+LOG_ENABLED = True
 
 
 class Client:
@@ -162,7 +164,7 @@ class Client:
                 response_from_server: str = data.decode()
                 self.log("In receive(). response_from_server is: ", response_from_server)
                 return response_from_server
-
+            self.log("Decrypted msg from server:")
             dict_envelope_msg: dict = {}
             try:
                 self.log("In receive(). parsing dict_envelope_msg")
@@ -186,10 +188,11 @@ class Client:
             dict_parsed_json: dict = {}
             try:
                 dict_parsed_json = json.loads(decrypted_data_str)
+
             except json.JSONDecodeError:
                 return ""
             self.server_raw_data = decrypted_data_str
-            self.log("Decrypted msg from server:")
+
             self.log(decrypted_data_str)
             return dict_parsed_json
 

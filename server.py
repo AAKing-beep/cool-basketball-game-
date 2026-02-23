@@ -1,3 +1,4 @@
+
 import time
 import socket
 import json
@@ -7,9 +8,7 @@ from encryption_manager import AesEncryptor
 from encryption_manager import RsaEncryptor
 from cryptography.hazmat.primitives.asymmetric.rsa \
     import RSAPrivateKey, RSAPublicKey
-from database import init_db
-
-SERVER_HOST = 'localhost'
+SERVER_HOST = "0.0.0.0"
 SERVER_PORT = 1304
 
 GAME_TIME_IN_SECONDS = 30
@@ -18,7 +17,6 @@ LOG_ENABLED = False
 
 class Server:
     def __init__(self, host=SERVER_HOST, port=SERVER_PORT):
-        init_db()
         self.host = host
         self.port = port
         # self.server_socket = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
@@ -35,7 +33,7 @@ class Server:
         self.clients = []
         self.users = {}
         self.lock = threading.Lock()
-        self.session = {}
+
 
     # def parse_request(self, request):
     #
@@ -386,5 +384,6 @@ class Server:
 
 server = Server(SERVER_HOST, SERVER_PORT)
 server.run()
+
 
 
